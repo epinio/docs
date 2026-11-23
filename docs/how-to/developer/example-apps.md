@@ -3,7 +3,7 @@ sidebar_label: Get Familiar With Epinio Via Example Applications
 sidebar_position: 4
 title: Get Familiar With Epinio Via Example Applications
 description: Get started with Epinio by deploying example applications.
-keywords: [epinio, kubernetes, go, java, wordpress, html, install]
+keywords: [epinio, kubernetes, go, java, wordpress, html, multi-service, install]
 doc-type: [how-to]
 doc-topic: [epinio, how-to, use-develop, install-example-apps]
 doc-persona: [epinio-developer, epinio-operator]
@@ -29,6 +29,7 @@ versions of Epinio.
 | [Java/Spring Boot](https://github.com/epinio/example-java) | main           | main           | v1.11          |
 | [Rails](https://github.com/epinio/example-rails)           | main           | main           | v1.11          |
 | [Wordpress](https://github.com/epinio/example-wordpress)   | main           | main           | main           |
+| [Multi-service (Exam Results)](https://github.com/epinio/example-multi-service) | main | main | main |
 
 ## Static HTML Example
 
@@ -59,3 +60,11 @@ https://github.com/epinio/example-rails
 This example illustrates the deployment of a WordPress application. It includes steps to set up the necessary PHP extensions and configure the application. WordPress requires a database to function, so additional steps are needed to connect it to a database service.
 
 https://github.com/epinio/example-wordpress
+
+## Multi-Service Example (Exam Results)
+
+This is the complex multi-component example: a frontend, backend, PDF report microservice, custom Service Catalog PostgreSQL entry, custom Chromium builder, and `epinio app watch` on the frontend.
+
+https://github.com/epinio/example-multi-service
+
+Step-by-step deployment (CLI and UI): [Deploying a Multi-Service Application](./deploying-multi-service-app.md).
