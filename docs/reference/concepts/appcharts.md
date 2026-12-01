@@ -74,6 +74,7 @@ All configuration fields below are provided in the `epinio` hierarchy:
 |`routes`               |sequence (route)       |The routes (= domain+path+id) the app has to be reachable at   |
 |`stageID`              |string                 |Id of the stage run which generated the app image              |
 |`start`                |integer                |Optional. The time of deployment, in nanoseconds               |
+|`tls`                  |boolean                |Whether to create route certs and `tls:` blocks (default true) |
 |`tlsIssuer`            |string                 |The name of the cert issuer to use for route certs             |
 |`username`             |string                 |The name of the user deploying the application                 |
 |`userConfig`           |map (string -> any)    |The names and values of all chart values set by the user       |

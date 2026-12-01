@@ -40,6 +40,14 @@ Epinio now sees that there is a secret for `D` in the namespace and passes the n
 
 The chart now creates an `Ingress` directly referencing that secret and skips the creation of a `Certificate` for it.
 
+:::note
+
+Routing secrets aren't used when `ingress.tls.enabled` is `false`.
+An external ingress or proxy then owns TLS for every route.
+See [Terminate TLS at an external ingress or proxy](external_tls_termination.md).
+
+:::
+
 ## Issues and solutions
 
 When using routing secrets, a manual process replaces a fully automatic one.
