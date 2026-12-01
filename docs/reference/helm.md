@@ -92,6 +92,7 @@ The `ingress` section controls how the API server and UI are exposed:
 - **`ingress.proxyReadTimeout`** — maximum response read time (default `600s`) for long-running deployments.
 - **`ingress.hostnameOverride` / `ingress.dexHostnameOverride`** — override the default `epinio.<global.domain>` / `auth.<global.domain>` hostnames.
 - **`ingress.annotations`** — extra annotations for the API ingress.
+- **`ingress.tls.enabled`** (default `true`): when `false`, Epinio leaves TLS to an external ingress or proxy: its own ingresses and, from 1.14.4, application routes get no `tls:` block and no route `Certificate`. See [Terminate TLS at an external ingress or proxy](../how-to/operator/networking/external_tls_termination.md).
 
 ## Authentication and Users
 
