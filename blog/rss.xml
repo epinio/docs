@@ -4,10 +4,51 @@
         <title>Epinio Blog</title>
         <link>https://docs.epinio.io/blog</link>
         <description>Epinio docs Blog</description>
-        <lastBuildDate>Thu, 15 Oct 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[Announcing Epinio 1.14.4!]]></title>
+            <link>https://docs.epinio.io/blog/epinio-1-14-4</link>
+            <guid>https://docs.epinio.io/blog/epinio-1-14-4</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[This release includes the usual bug fixes, dependency updates, and maintenance, along with the new App Build feature.]]></description>
+            <content:encoded><![CDATA[<p>This release includes the usual bug fixes, dependency updates, and maintenance, along with the new App Build feature.</p>
+<p>We encourage you to review the documentation for <a href="https://docs.epinio.io/reference/upgrading" target="_blank" rel="noopener noreferrer" class="">upgrading Epinio</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="new-features-and-improvements">New Features and Improvements<a href="https://docs.epinio.io/blog/epinio-1-14-4#new-features-and-improvements" class="hash-link" aria-label="Direct link to New Features and Improvements" title="Direct link to New Features and Improvements" translate="no">​</a></h2>
+<ul>
+<li class="">App Build - Build an app from the CLI, a CI/CD pipeline, or the UI, and deploy it later. This lets teams run tests, security scans, and other checks before the application is deployed. See the <a href="https://docs.epinio.io/reference/concepts/builds" target="_blank" rel="noopener noreferrer" class="">App Build documentation</a> for more information.</li>
+<li class="">CI/CD Pipelines - Epinio now supports deploying from CI/CD pipelines, with ready-made integrations for GitHub Actions and GitLab CI/CD. See the <a href="https://docs.epinio.io/how-to/developer/deploy-from-cicd" target="_blank" rel="noopener noreferrer" class="">CI/CD documentation</a> for more information.</li>
+<li class="">Staging Log Persistence - Epinio can now keep the latest staging logs of each app in S3-compatible storage, so they remain available after the staging job is cleaned up. It is off by default; enable it with <code>server.stagingWorkloads.persistLogs</code> in the <a href="https://github.com/epinio/helm-charts/blob/main/chart/epinio/values.yaml" target="_blank" rel="noopener noreferrer" class="">Helm chart values</a>.</li>
+<li class="">Improved refresh speed and status updates in the UI.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fixes">Fixes<a href="https://docs.epinio.io/blog/epinio-1-14-4#fixes" class="hash-link" aria-label="Direct link to Fixes" title="Direct link to Fixes" translate="no">​</a></h2>
+<ul>
+<li class="">Fixed Dex adding an API admin user that could not be configured.</li>
+<li class="">Fixed table sorting in the UI, which did not sort across the full set of data.</li>
+<li class="">Small spacing tweaks in the UI for better readability.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mcp">MCP<a href="https://docs.epinio.io/blog/epinio-1-14-4#mcp" class="hash-link" aria-label="Direct link to MCP" title="Direct link to MCP" translate="no">​</a></h2>
+<ul>
+<li class="">Updated with the 1.14.4 features and fixes. See the <a href="https://docs.epinio.io/reference/mcp" target="_blank" rel="noopener noreferrer" class="">MCP documentation</a> for more information.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="documentation">Documentation<a href="https://docs.epinio.io/blog/epinio-1-14-4#documentation" class="hash-link" aria-label="Direct link to Documentation" title="Direct link to Documentation" translate="no">​</a></h2>
+<ul>
+<li class="">Updated for 1.14.4.</li>
+<li class="">Documented the release process in the contributing section.</li>
+<li class="">Added a how-to for uploading App Charts.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dependency-updates">Dependency updates<a href="https://docs.epinio.io/blog/epinio-1-14-4#dependency-updates" class="hash-link" aria-label="Direct link to Dependency updates" title="Direct link to Dependency updates" translate="no">​</a></h2>
+<ul>
+<li class="">Updated server, UI, and Helm chart dependencies.</li>
+<li class="">Moved from Helm 3 to Helm 4 ahead of the Helm 3 deprecation.</li>
+</ul>
+<hr>
+<p>For the complete technical changelog, see the
+<a href="https://github.com/epinio/epinio/releases/tag/v1.14.4" target="_blank" rel="noopener noreferrer" class="">1.14.4 release on GitHub</a>.</p>]]></content:encoded>
+            <category>release</category>
+        </item>
         <item>
             <title><![CDATA[Announcing Epinio 1.14.3!]]></title>
             <link>https://docs.epinio.io/blog/epinio-1-14-3</link>
