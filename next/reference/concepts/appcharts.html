@@ -9,8 +9,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="Epinio docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.f624dab9.css">
-<script src="/assets/js/runtime~main.b287997f.js" defer="defer"></script>
-<script src="/assets/js/main.f8a712b1.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4100a396.js" defer="defer"></script>
+<script src="/assets/js/main.b8848657.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -127,7 +127,12 @@ knowledge of them, and will not use them.</p></div></div>
 
 
 
-<table><thead><tr><th>Name</th><th>Kind</th><th>Meaning</th></tr></thead><tbody><tr><td><code>appName</code></td><td>string</td><td>The application&#x27;s name</td></tr><tr><td><code>configurations</code></td><td>sequence (string)</td><td>The names of the configurations to import into the application</td></tr><tr><td><code>env</code></td><td>sequence (assignment)</td><td>The application&#x27;s environment variables and their values</td></tr><tr><td><code>imageURL</code></td><td>string</td><td>A reference to the app image in Epinio&#x27;s registry</td></tr><tr><td><code>ingress</code></td><td>string</td><td>The ingress class name to use, if any</td></tr><tr><td><code>replicaCount</code></td><td>integer</td><td>The desired number of instances (pods) to deploy</td></tr><tr><td><code>routes</code></td><td>sequence (route)</td><td>The routes (= domain+path+id) the app has to be reachable at</td></tr><tr><td><code>stageID</code></td><td>string</td><td>Id of the stage run which generated the app image</td></tr><tr><td><code>start</code></td><td>integer</td><td>Optional. The time of deployment, in nanoseconds</td></tr><tr><td><code>tlsIssuer</code></td><td>string</td><td>The name of the cert issuer to use for route certs</td></tr><tr><td><code>username</code></td><td>string</td><td>The name of the user deploying the application</td></tr><tr><td><code>userConfig</code></td><td>map (string -&gt; any)</td><td>The names and values of all chart values set by the user</td></tr></tbody></table>
+
+
+
+
+
+<table><thead><tr><th>Name</th><th>Kind</th><th>Meaning</th></tr></thead><tbody><tr><td><code>appName</code></td><td>string</td><td>The application&#x27;s name</td></tr><tr><td><code>configurations</code></td><td>sequence (string)</td><td>The names of the configurations to import into the application</td></tr><tr><td><code>env</code></td><td>sequence (assignment)</td><td>The application&#x27;s environment variables and their values</td></tr><tr><td><code>imageURL</code></td><td>string</td><td>A reference to the app image in Epinio&#x27;s registry</td></tr><tr><td><code>ingress</code></td><td>string</td><td>The ingress class name to use, if any</td></tr><tr><td><code>replicaCount</code></td><td>integer</td><td>The desired number of instances (pods) to deploy</td></tr><tr><td><code>routes</code></td><td>sequence (route)</td><td>The routes (= domain+path+id) the app has to be reachable at</td></tr><tr><td><code>stageID</code></td><td>string</td><td>Id of the stage run which generated the app image</td></tr><tr><td><code>start</code></td><td>integer</td><td>Optional. The time of deployment, in nanoseconds</td></tr><tr><td><code>tls</code></td><td>boolean</td><td>Whether to create route certs and <code>tls:</code> blocks (default true)</td></tr><tr><td><code>tlsIssuer</code></td><td>string</td><td>The name of the cert issuer to use for route certs</td></tr><tr><td><code>username</code></td><td>string</td><td>The name of the user deploying the application</td></tr><tr><td><code>userConfig</code></td><td>map (string -&gt; any)</td><td>The names and values of all chart values set by the user</td></tr></tbody></table>
 <p>Routes are maps composed of four keys:</p>
 
 

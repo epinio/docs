@@ -9,8 +9,8 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="Epinio docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.f624dab9.css">
-<script src="/assets/js/runtime~main.b287997f.js" defer="defer"></script>
-<script src="/assets/js/main.f8a712b1.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.4100a396.js" defer="defer"></script>
+<script src="/assets/js/main.b8848657.js" defer="defer"></script>
 </head>
 <body>
 <svg style="display: none;"><defs>
@@ -176,6 +176,7 @@ values below are the ones you are most likely to change.</p>
 <li class=""><strong><code>ingress.proxyReadTimeout</code></strong> — maximum response read time (default <code>600s</code>) for long-running deployments.</li>
 <li class=""><strong><code>ingress.hostnameOverride</code> / <code>ingress.dexHostnameOverride</code></strong> — override the default <code>epinio.&lt;global.domain&gt;</code> / <code>auth.&lt;global.domain&gt;</code> hostnames.</li>
 <li class=""><strong><code>ingress.annotations</code></strong> — extra annotations for the API ingress.</li>
+<li class=""><strong><code>ingress.tls.enabled</code></strong> (default <code>true</code>): when <code>false</code>, Epinio leaves TLS to an external ingress or proxy: its own ingresses and, from 1.14.4, application routes get no <code>tls:</code> block and no route <code>Certificate</code>. See <a class="" href="/next/how-to/operator/networking/external_tls_termination">Terminate TLS at an external ingress or proxy</a>.</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="authentication-and-users">Authentication and Users<a href="#authentication-and-users" class="hash-link" aria-label="Direct link to Authentication and Users" title="Direct link to Authentication and Users" translate="no">​</a></h2>
 <ul>
