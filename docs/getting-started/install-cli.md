@@ -107,7 +107,7 @@ Run `epinio version` to test the successful installation.
 
 ```bash
 > epinio version
-Epinio Version: v1.14.3
+Epinio Version: v1.14.4
 Go Version: go1.20
 ```
 
