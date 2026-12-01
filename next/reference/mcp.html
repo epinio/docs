@@ -9,7 +9,7 @@
 
 
 <link rel="search" type="application/opensearchdescription+xml" title="Epinio docs" href="/opensearch.xml"><link rel="stylesheet" href="/assets/css/styles.f624dab9.css">
-<script src="/assets/js/runtime~main.4032d4b1.js" defer="defer"></script>
+<script src="/assets/js/runtime~main.b287997f.js" defer="defer"></script>
 <script src="/assets/js/main.f8a712b1.js" defer="defer"></script>
 </head>
 <body>
@@ -345,7 +345,11 @@ OpenID Connect discovery document.</p>
 
 
 
-<table><thead><tr><th>Tool</th><th>Description</th></tr></thead><tbody><tr><td><code>list_appcharts</code></td><td>List AppCharts registered on the cluster (valid values for <code>appchart</code>), with settings schemas.</td></tr><tr><td><code>show_appchart</code></td><td>Fetch a single AppChart&#x27;s description and settings schema.</td></tr><tr><td><code>create_appchart</code></td><td>Register a new AppChart.</td></tr><tr><td><code>update_appchart</code></td><td>Update an AppChart.</td></tr><tr><td><code>delete_appchart</code></td><td>Delete an AppChart.</td></tr></tbody></table>
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Description</th></tr></thead><tbody><tr><td><code>list_appcharts</code></td><td>List AppCharts registered on the cluster (valid values for <code>appchart</code>), with settings schemas.</td></tr><tr><td><code>show_appchart</code></td><td>Fetch a single AppChart&#x27;s description and settings schema.</td></tr><tr><td><code>create_appchart</code></td><td>Register a new AppChart by chart/repo reference (URL, Helm repo, or external OCI).</td></tr><tr><td><code>push_appchart</code></td><td>Upload a helm chart archive to Epinio&#x27;s registry and register it as an AppChart.</td></tr><tr><td><code>update_appchart</code></td><td>Update an AppChart. For pushed charts, replace the chart with <code>push_appchart</code> instead of changing <code>helm_chart</code> / <code>helm_repo</code>.</td></tr><tr><td><code>delete_appchart</code></td><td>Delete an AppChart (also removes a pushed chart from Epinio&#x27;s registry).</td></tr></tbody></table>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="builder-images">Builder images<a href="#builder-images" class="hash-link" aria-label="Direct link to Builder images" title="Direct link to Builder images" translate="no">​</a></h3>
 <p>The BuilderImage registry is the cluster&#x27;s list of builder images an app can
 stage with — the valid values for <code>push_app</code>&#x27;s <code>builder_image</code> parameter.</p>
