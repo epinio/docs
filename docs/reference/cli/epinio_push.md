@@ -35,6 +35,7 @@ epinio push [flags] [PATH_TO_APPLICATION_MANIFEST]
   -n, --name string                  Application name. (mandatory if no manifest is provided)
   -p, --path string                  Path to application sources.
   -r, --route strings                Custom route to use for the application (a subdomain of the default domain will be used if this is not set). Can be set multiple times to use multiple routes with the same application.
+      --source-path string           Subdirectory within application sources used as the buildpack app root (monorepos; buildpack staging only, incompatible with --build-mode dockerfile)
 ```
 
 ### Options inherited from parent commands

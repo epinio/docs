@@ -28,16 +28,24 @@ epinio app build [flags] [PATH_TO_APPLICATION_MANIFEST]
 ### Options
 
 ```
-      --app-chart string           App chart to use for deployment
-      --build-mode string          Staging build mode: buildpack (default) or dockerfile
-      --builder-image string       Paketo builder image to use for staging
-      --container-image-url string Container image url (not usable with build; use push/deploy instead)
-      --dockerfile-path string     Path to Dockerfile within the application sources (default: Dockerfile)
-      --env-replace                Replace existing environment instead of merging
-  -g, --git string                 Git repository and revision of sources separated by comma (e.g. GIT_URL,REVISION)
-  -h, --help                       help for build
-  -n, --name string                Application name. (mandatory if no manifest is provided)
-  -p, --path string                Path to application sources.
+      --app-chart string             App chart to use for deployment
+  -b, --bind strings                 configurations to bind immediately
+      --build-mode string            Staging build mode: buildpack (default) or dockerfile
+      --builder-image string         Paketo builder image to use for staging
+  -v, --chart-value strings          chart customization to be used
+  -z, --clear-routes                 clear routes / no routes
+      --container-image-url string   Container image url (not usable with build; use push/deploy instead)
+      --dockerfile-path string       Path to Dockerfile within the application sources (default: Dockerfile)
+  -e, --env strings                  environment variables to be used
+      --env-replace                  Replace existing environment instead of merging
+  -g, --git string                   Git repository and revision of sources separated by comma (e.g. GIT_URL,REVISION)
+      --git-config string            Name of the git configuration to use for the Git import
+  -h, --help                         help for build
+  -i, --instances int32              The number of instances the application should have (default 1)
+  -n, --name string                  Application name. (mandatory if no manifest is provided)
+  -p, --path string                  Path to application sources.
+  -r, --route strings                Custom route to use for the application (a subdomain of the default domain will be used if this is not set). Can be set multiple times to use multiple routes with the same application.
+      --source-path string           Subdirectory within application sources used as the buildpack app root (monorepos; buildpack staging only, incompatible with --build-mode dockerfile)
 ```
 
 ### Options inherited from parent commands
