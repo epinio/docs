@@ -61,6 +61,7 @@ lost.
 | `dex.rolesMapping` | Maps connector groups to Epinio roles. See [Groups and roles mapping](#groups-and-roles-mapping). |
 | `dex.enablePasswordDB` | Enables the local password database. Default `true`. |
 | `dex.staticPasswords` | Local users. Default `null` keeps `admin@epinio.io` and `epinio@epinio.io`; `[]` removes them. |
+| `dex.staticPasswordHash` | bcrypt hash of the password for the default users when `dex.staticPasswords` is `null`. The default is the hash of the public password `password`, so replace it. See [Replacing the default password](#replacing-the-default-password). |
 | `dex.extraStaticClients` | Static clients added after Epinio's own. |
 | `dex.extraConfig` | Other top-level Dex settings, such as `expiry`, `logger` or `frontend`. |
 | `dex.apiTrustedPeers` | Static client IDs the Epinio API trusts to request tokens on its behalf. |
@@ -71,6 +72,37 @@ chart already writes. Set `connectors`, `enablePasswordDB` and
 `dex.extraStaticClients`. `web`, `issuer`, `storage` and `oauth2` are fixed by
 the chart. If `extraConfig` contains any of these keys, the install fails with
 a message naming the key.
+
+### Replacing the default password
+
+The chart ships with a bcrypt hash of the public password `password`. Anyone
+who has read the chart can log in with it, so replace it before Epinio is
+reachable from outside your own network.
+
+Generate a hash for the password you want. The command needs `htpasswd`, from
+`apache2-utils` on Debian and Ubuntu or `httpd-tools` on Fedora and RHEL:
+
+```bash
+printf '%s' 'your-new-password' | htpasswd -BinC 10 x | cut -d: -f2
+```
+
+Set the hash with `--set-string`, so Helm does not read the `$` characters as
+variables:
+
+```bash
+helm upgrade epinio epinio/epinio -n epinio --reuse-values --set-string dex.staticPasswordHash='<hash>'
+```
+
+Check that Dex has the new hash. The count should be `2`, one for each default
+user:
+
+```bash
+kubectl -n epinio get secret dex-config -o jsonpath='{.data.config\.yaml}' | base64 -d | grep -c '<hash>'
+```
+
+This changes the password for the Dex login (`admin@epinio.io` and
+`epinio@epinio.io`). The Epinio API credentials are separate. Set them with
+`api.adminPassword`, as described in [Install Epinio](../../getting-started/install-epinio.md).
 
 ### Keeping client secrets out of values
 
