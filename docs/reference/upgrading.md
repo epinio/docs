@@ -13,6 +13,36 @@ Review the breaking changes and migration steps for your target version before
 upgrading. For the full list of releases and their release notes, see
 [versions](../versions.md).
 
+## 1.13.X and 1.14.X to 1.14.5 - Dex static password hash
+
+The chart no longer hardcodes the bcrypt hash for Dex's default users
+(`admin@epinio.io` and `epinio@epinio.io`). It reads `dex.staticPasswordHash`,
+and the Epinio API admin secret uses that same value. The default is the hash
+the previous chart shipped, for the public password `password`, so an upgrade
+that loads the new chart defaults keeps the current login.
+
+`helm upgrade --reuse-values` does not apply new chart defaults. A release
+installed before this change has no `dex.staticPasswordHash`, and the template
+refuses to render without it:
+
+```text
+dex.staticPasswordHash must be set
+```
+
+That failure is the default install, where `dex.staticPasswords` is left unset
+and the chart still creates those two users. Pass the hash on the upgrade.
+`--set-string` is required so Helm does not treat `$` as a variable. To keep
+today's password, set the hash the previous chart hardcoded:
+
+```bash
+helm upgrade epinio epinio/epinio -n epinio --reuse-values \
+  --set-string dex.staticPasswordHash='$2a$10$2b2cU8CPhOTaGrs1HRQuAueS7JTT5ZHsHSzYiFPm1leZck7Mc8T4W'
+```
+
+An upgrade without `--reuse-values` picks up the default and does not need this
+flag. To choose a different password, generate a hash as described in
+[Replacing the default password](./security/authentication_oidc.md#replacing-the-default-password).
+
 ## 1.13.X and 1.14.0 to 1.14.1
 
 Git configuration handling changed. Selecting a configuration when deploying from a **private**
