@@ -59,9 +59,9 @@ From the repository you can download the three files:
 
 
 ```bash
-curl -LO https://github.com/epinio/epinio/releases/download/v1.14.4/epinio_1.14.5_checksums.txt.pem
-curl -LO https://github.com/epinio/epinio/releases/download/v1.14.4/epinio_1.14.5_checksums.txt.sig
-curl -LO https://github.com/epinio/epinio/releases/download/v1.14.4/epinio_1.14.5_checksums.txt
+curl -LO https://github.com/epinio/epinio/releases/download/v1.14.5/epinio_1.14.5_checksums.txt.pem
+curl -LO https://github.com/epinio/epinio/releases/download/v1.14.5/epinio_1.14.5_checksums.txt.sig
+curl -LO https://github.com/epinio/epinio/releases/download/v1.14.5/epinio_1.14.5_checksums.txt
 ```
 
 Once you have the three files locally, you can execute the following command
