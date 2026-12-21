@@ -13,7 +13,7 @@ Review the breaking changes and migration steps for your target version before
 upgrading. For the full list of releases and their release notes, see
 [versions](../versions.md).
 
-## Dex static password hash
+## 1.13.X and 1.14.X to 1.14.5 - Dex static password hash
 
 The chart no longer hardcodes the bcrypt hash for Dex's default users
 (`admin@epinio.io` and `epinio@epinio.io`). It reads `dex.staticPasswordHash`,

@@ -100,9 +100,12 @@ user:
 kubectl -n epinio get secret dex-config -o jsonpath='{.data.config\.yaml}' | base64 -d | grep -c '<hash>'
 ```
 
-This changes the password for the Dex login (`admin@epinio.io` and
-`epinio@epinio.io`). The Epinio API credentials are separate. Set them with
-`api.adminPassword`, as described in [Install Epinio](../../getting-started/install-epinio.md).
+This changes the password for both Dex default users (`admin@epinio.io` and
+`epinio@epinio.io`). It also changes the password of the Epinio API user
+`admin@epinio.io`, which uses the same hash. The Epinio API users `admin` and
+`epinio` are separate. Set their passwords with `api.adminPassword` and
+`api.epinioPassword`, as described in
+[Install Epinio](../../getting-started/install-epinio.md).
 
 ### Keeping client secrets out of values
 
