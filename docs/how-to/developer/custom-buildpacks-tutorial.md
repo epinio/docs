@@ -37,8 +37,8 @@ Before starting, it's useful to understand the buildpacks concepts and have a fe
 The buildpack documentation describes:
 
 - [stacks](https://buildpacks.io/docs/concepts/components/stack/)
-- [builders](https://buildpacks.io/docs/concepts/components/builder/)
-- [buildpacks](https://buildpacks.io/docs/concepts/components/buildpack/).
+- [builders](https://buildpacks.io/docs/for-platform-operators/concepts/builder/)
+- [buildpacks](https://buildpacks.io/docs/for-platform-operators/concepts/buildpack/).
 
 You should also have [`pack`](https://buildpacks.io/docs/tools/pack/) installed,
 along with `docker` and `skopeo` (to manage Open Container Initiative (OCI) artifacts).
